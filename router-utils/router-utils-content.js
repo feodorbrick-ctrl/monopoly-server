@@ -39,30 +39,29 @@ const getGames = (req, res) => res.send(gamesData)
 const addGame = (req, res) => {
     const gameData = req.body
 
-    if (!(gameData?.name && gameData?.id && gameData?.lastMessage)) {
-        return res.send('You don`t write user name or user password')
+    if (!(gameData?.id && gameData?.lastMessage)) {
+        return res.send('You don`t write game id')
     }
 
-    if (gamesData.some(game => game.name === gameData.name)) {
-        return res.send('User already exists')
+    if (gamesData.some(game => game.id === gameData.id)) {
+        return res.send('Game already exists')
     }
 
     gamesData.push({
-        ...gameData,
-        gameID: null
+        ...gameData
     })
 
     return res.send(gamesData)
 }
 
 const deleteGame = (req, res) => {
-    const gameName = req.body.name
+    const gameID = req.body.name
 
-    const game = gamesData.find(u => u.name === gameName)
+    const game = gamesData.find(g => g.id === gameID)
     if (!game) {
-        return res.send('I can`t delete not existing user')
+        return res.send('I can`t delete not existing game')
     }
-    gamesData = gamesData.filter(u => u.name !== gameName)
+    gamesData = gamesData.filter(g => g.id !== gameID)
 
     return res.send(gamesData)
 }
