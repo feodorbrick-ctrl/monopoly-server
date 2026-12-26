@@ -54,6 +54,16 @@ const addGame = (req, res) => {
     return res.send(gamesData)
 }
 
+const sendMessage = (req, res) => {
+    const ID = req.body.id
+    const message = req.body.message
+
+    const game = gamesData.find(g => g.id === ID)
+    if (!game) return res.send(`Game #${ID} not found`)
+
+    game.lastMessage = message
+}
+
 const deleteGame = (req, res) => {
     const gameID = req.body.name
 
@@ -73,5 +83,6 @@ module.exports = {
     deleteUser,
     getGames,
     addGame,
+    sendMessage,
     deleteGame,
 }

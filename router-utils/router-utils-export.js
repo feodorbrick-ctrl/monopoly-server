@@ -8,6 +8,7 @@ router.delete('/users', controller.deleteUser)
 
 router.get('/games', controller.getGames)
 router.post('/games', controller.addGame)
+router.patch('/games', controller.sendMessage())
 router.delete('/games', controller.deleteGame)
 
 module.exports = router

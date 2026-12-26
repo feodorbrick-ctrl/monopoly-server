@@ -22,6 +22,9 @@ module.exports = class Router {
     post(path, handler) {
         return this.request('POST', path, handler);
     }
+    patch(path, handler) {
+        return this.request('PATCH', path, handler);
+    }
     put(path, handler) {
         return this.request('PUT', path, handler);
     }
